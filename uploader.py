@@ -35,10 +35,11 @@ def get_authenticated_service():
 
     return build('youtube', 'v3', credentials=creds)
 
-def upload_short(file_path, title, description, tags, privacy_status="public"):
+def upload_short(file_path, title, description, tags, privacy_status="public", category_id="27"):
     """
     Uploads a short video to YouTube.
     privacy_status can be: 'public', 'private', or 'unlisted'.
+    category_id '27' = Education (high CPM)
     """
     youtube = get_authenticated_service()
     if not youtube:
@@ -55,7 +56,7 @@ def upload_short(file_path, title, description, tags, privacy_status="public"):
             'title': title,
             'description': description,
             'tags': tags,
-            'categoryId': '22'  # People & Blogs / Entertainment
+            'categoryId': category_id
         },
         'status': {
             'privacyStatus': privacy_status,

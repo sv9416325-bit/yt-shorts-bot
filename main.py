@@ -1,8 +1,20 @@
 import os
 import sys
+import json
 import random
 from generator import build_dynamic_short, OUTPUT_DIR
 from uploader import upload_short
+
+CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
+
+def load_config():
+    if os.path.exists(CONFIG_FILE):
+        try:
+            with open(CONFIG_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except:
+            pass
+    return {"language": "en", "default_privacy": "public", "category_id": "27"}
 
 # USA HIGH-CPM VIRAL CONTENT DATABASE (English)
 # Niches: Dark Psychology, Future AI Tech, Wealth & Mindset Secrets
@@ -140,13 +152,17 @@ def run_daily_pipeline(auto_upload=False, lang="en"):
 
     # 5. Auto-Upload to YouTube
     if auto_upload:
-        print("\n🚀 Starting YouTube Auto-Upload...")
+        cfg = load_config()
+        privacy = cfg.get("default_privacy", "public")
+        cat_id = item.get("category_id", cfg.get("category_id", "27"))
+        print(f"\n🚀 Starting YouTube Auto-Upload ({privacy})...")
         upload_short(
             file_path=video_path,
             title=seo_title,
             description=seo_description,
             tags=seo_tags,
-            privacy_status="public"
+            privacy_status=privacy,
+            category_id=cat_id
         )
     else:
         print("\nℹ️  Video ready on disk! (YouTube upload skipped because auto_upload=False)")
@@ -154,6 +170,13 @@ def run_daily_pipeline(auto_upload=False, lang="en"):
         print(f"Optimized Title: {seo_title}")
 
 if __name__ == "__main__":
+    cfg = load_config()
     should_upload = "--upload" in sys.argv
-    target_lang = "hi" if "--hindi" in sys.argv else "en"
+    if "--hindi" in sys.argv:
+        target_lang = "hi"
+    elif "--english" in sys.argv:
+        target_lang = "en"
+    else:
+        target_lang = cfg.get("language", "en")
+
     run_daily_pipeline(auto_upload=should_upload, lang=target_lang)

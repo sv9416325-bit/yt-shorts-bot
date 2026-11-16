@@ -1,0 +1,13 @@
+{
+  "target_market": "USA",
+  "language": "en",
+  "default_privacy": "public",
+  "voice_en": "en-US-ChristopherNeural",
+  "voice_hi": "hi-IN-MadhurNeural",
+  "category_id": "27",
+  "channel_schedule_ist": [
+    "10:00 AM",
+    "07:00 PM"
+  ],
+  "note": "Language can be 'en' (USA High Earning) or 'hi' (Hindi). Change here anytime."
+}
